@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保険の学習・見直しノート</title>
+  <style>
+    :root {
+      --main: #245b50;
+      --bg: #f5f7f5;
+      --card: #ffffff;
+      --text: #24332e;
+      --muted: #66756e;
+      --border: #dce5df;
+      --accent: #e7f2ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--main);
+      color: white;
+      padding: 28px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: .9rem;
+      opacity: .9;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    nav button {
+      flex: 1;
+      min-width: 120px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      background: var(--main);
+      color: white;
+      border-color: var(--main);
+    }
+
+    section { display: none; }
+    section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    h2 { font-size: 1.25rem; margin-top: 0; }
+    h3 { font-size: 1.05rem; }
+
+    .muted { color: var(--muted); font-size: .9rem; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #bdcbc2;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+    }
+
+    label {
+      display: block;
+      font-size: .9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 8px;
+      background: var(--main);
+      color: white;
+      padding: 11px 16px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .button.secondary {
+      background: #e8eeea;
+      color: var(--text);
+    }
+
+    .button.danger {
+      background: #f8e8e6;
+      color: #8d3028;
+    }
+
+    .button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: var(--accent);
+      color: var(--main);
+      font-size: .8rem;
+    }
+
+    .knowledge-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .knowledge-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      background: white;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      font: inherit;
+    }
+
+    .knowledge-item:hover {
+      border-color: var(--main);
+    }
+
+    .knowledge-item h3 { margin: 8px 0; }
+    .knowledge-item p { margin: 0; font-size: .9rem; }
+
+    .knowledge-detail {
+      background: var(--accent);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    .knowledge-detail h3 { margin-top: 0; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      background: var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.3rem;
+    }
+
+    .contract {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .contract h3 { margin-top: 0; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 520px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+    }
+
+    th { background: #f0f4f1; }
+
+    .notice {
+      border-left: 4px solid #b48a36;
+      background: #fff8e9;
+      padding: 12px 15px;
+      font-size: .9rem;
+    }
+
+    footer {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 30px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    @media (max-width: 650px) {
+      main { padding: 12px; }
+      .grid, .knowledge-list { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>保険の学習・見直しノート</h1>
+  <p>保険を学び、自分に必要な保障を考えるためのツール</p>
+</header>
+
+<main>
+  <nav aria-label="メインメニュー">
+    <button class="active" data-tab="learn">知識を学ぶ</button>
+    <button data-tab="current">現在の保険</button>
+    <button data-tab="compare">見直し案を比較</button>
+  </nav>
+
+  <!-- 知識を学ぶ -->
+  <section id="learn" class="active">
+    <div class="card">
+      <h2>保険の知識を調べる</h2>
+      <p class="muted">
+        用語や制度を検索できます。知識を選ぶと、概要と保険の見直しへの活用方法が表示されます。
+      </p>
+
+      <div class="field">
+        <label for="knowledgeSearch">キーワード</label>
+        <input id="knowledgeSearch" placeholder="例：高額療養費、死亡保険金">
+      </div>
+
+      <div class="field">
+        <label for="knowledgeCategory">分野</label>
+        <select id="knowledgeCategory">
+          <option value="all">すべて</option>
+          <option value="用語">保険の用語</option>
+          <option value="公的制度">公的制度</option>
+          <option value="商品">保険商品の仕組み</option>
+          <option value="判断">見直しの考え方</option>
+        </select>
+      </div>
+
+      <div id="knowledgeList" class="knowledge-list"></div>
+      <div id="knowledgeDetail"></div>
+    </div>
+  </section>
+
+  <!-- 現在の保険 -->
+  <section id="current">
+    <div class="card">
+      <h2>現在の保険を整理する</h2>
+      <p class="muted">
+        契約ごとの保険料と保障額を入力します。
+        保障額は、契約書に記載された金額を入力してください。
+      </p>
+
+      <form id="contractForm">
+        <div class="grid">
+          <div class="field">
+            <label for="contractName">保険名</label>
+            <input id="contractName" required placeholder="例：終身医療保険">
+          </div>
+          <div class="field">
+            <label for="contractPremium">月額保険料（円）</label>
+            <input id="contractPremium" type="number" min="0" required>
+          </div>
+          <div class="field">
+            <label for="contractDeath">死亡保障額（円）</label>
+            <input id="contractDeath" type="number" min="0" value="0">
+          </div>
+          <div class="field">
+            <label for="contractHospital">入院日額（円）</label>
+            <input id="contractHospital" type="number" min="0" value="0">
+          </div>
+        </div>
+        <button class="button" type="submit">保険を追加</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>現在の契約一覧</h2>
+      <div id="contractList"></div>
+      <div class="row">
+        <div class="metric">
+          <span class="muted">月額保険料の合計</span>
+          <strong id="currentMonthly">0円</strong>
+        </div>
+        <div class="metric">
+          <span class="muted">年間保険料の合計</span>
+          <strong id="currentYearly">0円</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 見直し案の比較 -->
+  <section id="compare">
+    <div class="card">
+      <h2>見直し案を比較する</h2>
+      <p class="muted">
+        現在の保険料と、見直し後の保険料を比較します。
+        保障額の差も確認できます。
+      </p>
+
+      <div class="field">
+        <label for="proposalPremium">見直し後の月額保険料（円）</label>
+        <input id="proposalPremium" type="number" min="0" value="0">
+      </div>
+
+      <div class="field">
+        <label for="proposalDeath">見直し後の死亡保障額（円）</label>
+        <input id="proposalDeath" type="number" min="0" value="0">
+      </div>
+
+      <div class="field">
+        <label for="proposalHospital">見直し後の入院日額（円）</label>
+        <input id="proposalHospital" type="number" min="0" value="0">
+      </div>
+
+      <div class="row">
+        <div class="metric">
+          <span class="muted">月額保険料の差</span>
+          <strong id="monthlyDifference">0円</strong>
+        </div>
+        <div class="metric">
+          <span class="muted">年間保険料の差</span>
+          <strong id="yearlyDifference">0円</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:20px">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>現在</th>
+              <th>見直し後</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>月額保険料</td>
+              <td id="compareCurrentMonthly">0円</td>
+              <td id="compareNewMonthly">0円</td>
+            </tr>
+            <tr>
+              <td>死亡保障額</td>
+              <td id="compareCurrentDeath">0円</td>
+              <td id="compareNewDeath">0円</td>
+            </tr>
+            <tr>
+              <td>入院日額</td>
+              <td id="compareCurrentHospital">0円</td>
+              <td id="compareNewHospital">0円</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notice" style="margin-top:20px">
+        この比較は、入力した保険料と保障額を整理するものです。
+        保険の妥当性や、解約・乗り換えの可否を自動判定するものではありません。
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    このツールは学習・整理用です。保険契約の判断には、契約書・約款・公的資料の確認が必要です。
+    入力内容はブラウザ内で処理し、外部へ送信しません。
+  </p>
+</footer>
+
+<script>
+  // ------------------------------------
+  // 1. 知識データ
+  // 知識を追加するときは、この配列に項目を追加する
+  // ------------------------------------
+
+  const knowledge = [
+    {
+      id: "premium",
+      title: "保険料",
+      category: "用語",
+      summary: "保険契約を維持するために支払うお金。",
+      detail: "月払い・年払いなどの方法があり、契約内容や払込期間によって総支払額が変わります。",
+      use: "月額だけでなく、何歳まで支払うか、総額はいくらかを確認します。",
+      related: "保険料の総額・老後の家計",
+      source: "出典を追加してください。"
+    },
+    {
+      id: "death-benefit",
+      title: "死亡保険金",
+      category: "用語",
+      summary: "被保険者が亡くなったとき、契約に基づいて支払われるお金。",
+      detail: "受取人や支払条件は契約によって異なります。死亡保険金の受取人と、契約者・被保険者の関係も重要です。",
+      use: "誰に、何のために、いくら残したいかを先に決めます。",
+      related: "死亡保障の必要額",
+      source: "出典を追加してください。"
+    },
+    {
+      id: "cash-value",
+      title: "解約返戻金",
+      category: "用語",
+      summary: "保険を解約したときに戻るお金。",
+      detail: "解約返戻金の有無や金額は保険商品によって異なります。払込保険料の合計より少なくなる場合もあります。",
+      use: "乗り換え前に、解約時に戻る金額と、失う保障を確認します。",
+      related: "乗り換え時の損失",
+      source: "出典を追加してください。"
+    },
+    {
+      id: "high-cost",
+      title: "高額療養費制度",
+      category: "公的制度",
+      summary: "医療費の自己負担が一定額を超えた場合に、負担を軽減する制度。",
+      detail: "自己負担限度額は年齢や所得などによって異なります。対象外となる費用もあります。",
+      use: "民間医療保険で備える金額を考える際に、公的制度でカバーされる範囲を確認します。",
+      related: "医療保障・入院保障",
+      source: "厚生労働省などの公的資料を追加してください。"
+    },
+    {
+      id: "public-pension",
+      title: "遺族年金",
+      category: "公的制度",
+      summary: "家族が亡くなった場合に、遺族が受け取れる場合のある公的年金。",
+      detail: "受給できる人や金額は、加入状況・家族構成・年齢などによって異なります。",
+      use: "死亡保障の必要額を考える際に、遺族年金の見込みを確認します。",
+      related: "死亡保障の必要額",
+      source: "日本年金機構などの公的資料を追加してください。"
+    },
+    {
+      id: "whole-life",
+      title: "終身保険",
+      category: "商品",
+      summary: "保障が一生涯続くタイプの保険。",
+      detail: "保障期間と保険料の払込期間は別です。終身保障でも、保険料の払込が一定年齢で終わる契約があります。",
+      use: "いつまで保障が必要か、いつまで保険料を払うかを確認します。",
+      related: "老後の保険料負担",
+      source: "契約書・約款などを確認してください。"
+    },
+    {
+      id: "term",
+      title: "定期保険",
+      category: "商品",
+      summary: "一定期間の死亡保障を確保する保険。",
+      detail: "保障期間が決まっており、更新できる契約と更新できない契約があります。",
+      use: "子どもの独立や退職など、必要保障額が変わる時期を考慮します。",
+      related: "死亡保障の必要額",
+      source: "契約書・約款などを確認してください。"
+    },
+    {
+      id: "overlap",
+      title: "保障の重複",
+      category: "判断",
+      summary: "複数の保険で同じ種類の保障が付いている状態。",
+      detail: "保障が重複していても、必ずしも無駄とは限りません。支払条件や必要な保障額によって判断します。",
+      use: "保険ごとの支払条件を確認し、必要な保障額と比較します。",
+      related: "保険料の見直し",
+      source: "契約書・約款などを確認してください。"
+    }
+  ];
+
+  // ------------------------------------
+  // 2. タブ切り替え
+  // ------------------------------------
+
+  document.querySelectorAll("[data-tab]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-tab]").forEach(item =>
+        item.classList.remove("active")
+      );
+
+      document.querySelectorAll("main section").forEach(section =>
+        section.classList.remove("active")
+      );
+
+      button.classList.add("active");
+      document.getElementById(button.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ------------------------------------
+  // 3. 知識の検索・表示
+  // ------------------------------------
+
+  const knowledgeList = document.getElementById("knowledgeList");
+  const knowledgeDetail = document.getElementById("knowledgeDetail");
+
+  function renderKnowledge() {
+    const keyword = document.getElementById("knowledgeSearch")
+      .value.trim().toLowerCase();
+
+    const category = document.getElementById("knowledgeCategory").value;
+
+    const filtered = knowledge.filter(item => {
+      const text = [
+        item.title,
+        item.category,
+        item.summary,
+        item.detail,
+        item.use,
+        item.related
+      ].join(" ").toLowerCase();
+
+      return (category === "all" || item.category === category)
+        && text.includes(keyword);
+    });
+
+    knowledgeList.innerHTML = "";
+
+    if (filtered.length === 0) {
+      knowledgeList.textContent = "該当する知識がありません。";
+      return;
+    }
+
+    filtered.forEach(item => {
+      const button = document.createElement("button");
+      button.className = "knowledge-item";
+      button.innerHTML = `
+        <span class="tag">${item.category}</span>
+        <h3>${item.title}</h3>
+        <p>${item.summary}</p>
+      `;
+
+      button.addEventListener("click", () => {
+        knowledgeDetail.innerHTML = `
+          <div class="knowledge-detail">
+            <span class="tag">${item.category}</span>
+            <h3>${item.title}</h3>
+            <p><strong>概要</strong><br>${item.detail}</p>
+            <p><strong>保険の見直しにどう使うか</strong><br>${item.use}</p>
+            <p><strong>関連する評価項目</strong><br>${item.related}</p>
+            <p class="muted"><strong>出典</strong><br>${item.source}</p>
+          </div>
+        `;
+      });
+
+      knowledgeList.appendChild(button);
+    });
+  }
+
+  document.getElementById("knowledgeSearch")
+    .addEventListener("input", renderKnowledge);
+
+  document.getElementById("knowledgeCategory")
+    .addEventListener("change", renderKnowledge);
+
+  // ------------------------------------
+  // 4. 現在の保険の入力・集計
+  // ------------------------------------
+
+  let contracts = [];
+
+  const yen = value => Math.round(value).toLocaleString("ja-JP") + "円";
+
+  function renderContracts() {
+    const list = document.getElementById("contractList");
+    list.innerHTML = "";
+
+    contracts.forEach((contract, index) => {
+      const item = document.createElement("div");
+      item.className = "contract";
+
+      const title = document.createElement("h3");
+      title.textContent = contract.name;
+
+      const details = document.createElement("p");
+      details.textContent =
+        `月額 ${yen(contract.premium)} / 死亡保障 ${yen(contract.death)} / 入院日額 ${yen(contract.hospital)}`;
+
+      const remove = document.createElement("button");
+      remove.className = "button danger";
+      remove.textContent = "削除";
+      remove.addEventListener("click", () => {
+        contracts.splice(index, 1);
+        renderContracts();
+        updateComparison();
+      });
+
+      item.append(title, details, remove);
+      list.appendChild(item);
+    });
+
+    const monthly = contracts.reduce((sum, item) => sum + item.premium, 0);
+
+    document.getElementById("currentMonthly").textContent = yen(monthly);
+    document.getElementById("currentYearly").textContent = yen(monthly * 12);
+
+    const death = contracts.reduce((sum, item) => sum + item.death, 0);
+    const hospital = contracts.reduce((sum, item) => sum + item.hospital, 0);
+
+    document.getElementById("compareCurrentMonthly").textContent = yen(monthly);
+    document.getElementById("compareCurrentDeath").textContent = yen(death);
+    document.getElementById("compareCurrentHospital").textContent = yen(hospital);
+  }
+
+  document.getElementById("contractForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    contracts.push({
+      name: document.getElementById("contractName").value.trim(),
+      premium: Number(document.getElementById("contractPremium").value || 0),
+      death: Number(document.getElementById("contractDeath").value || 0),
+      hospital: Number(document.getElementById("contractHospital").value || 0)
+    });
+
+    event.target.reset();
+    document.getElementById("contractDeath").value = 0;
+    document.getElementById("contractHospital").value = 0;
+
+    renderContracts();
+    updateComparison();
+  });
+
+  // ------------------------------------
+  // 5. 見直し案の比較
+  // ------------------------------------
+
+  function updateComparison() {
+    const currentMonthly = contracts.reduce((sum, item) => sum + item.premium, 0);
+    const currentDeath = contracts.reduce((sum, item) => sum + item.death, 0);
+    const currentHospital = contracts.reduce((sum, item) => sum + item.hospital, 0);
+
+    const newMonthly = Number(document.getElementById("proposalPremium").value || 0);
+    const newDeath = Number(document.getElementById("proposalDeath").value || 0);
+    const newHospital = Number(document.getElementById("proposalHospital").value || 0);
+
+    const monthlyDiff = newMonthly - currentMonthly;
+
+    document.getElementById("monthlyDifference").textContent =
+      (monthlyDiff > 0 ? "+" : "") + yen(monthlyDiff);
+
+    document.getElementById("yearlyDifference").textContent =
+      (monthlyDiff > 0 ? "+" : "") + yen(monthlyDiff * 12);
+
+    document.getElementById("compareNewMonthly").textContent = yen(newMonthly);
+    document.getElementById("compareNewDeath").textContent = yen(newDeath);
+    document.getElementById("compareNewHospital").textContent = yen(newHospital);
+
+    document.getElementById("compareCurrentMonthly").textContent = yen(currentMonthly);
+    document.getElementById("compareCurrentDeath").textContent = yen(currentDeath);
+    document.getElementById("compareCurrentHospital").textContent = yen(currentHospital);
+  }
+
+  ["proposalPremium", "proposalDeath", "proposalHospital"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateComparison);
+  });
+
+  renderKnowledge();
+  renderContracts();
+  updateComparison();
+</script>
+</body>
+</html>
