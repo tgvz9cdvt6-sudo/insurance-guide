@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保険の学び・見直し</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #dfe4ec;
+      --accent: #2457a7;
+      --accent-light: #eaf1ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    header {
+      padding: 24px 18px;
+      background: #183b70;
+      color: white;
+    }
+
+    header h1 {
+      max-width: 960px;
+      margin: 0 auto 6px;
+      font-size: 1.45rem;
+    }
+
+    header p {
+      max-width: 960px;
+      margin: 0 auto;
+      color: #e3ebf8;
+      font-size: .95rem;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px #1720330a;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #cbd3df;
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: white;
+      color: var(--text);
+      font: inherit;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.4fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    #results {
+      display: grid;
+      gap: 10px;
+    }
+
+    .knowledge-card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .knowledge-card:hover,
+    .knowledge-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .knowledge-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .category {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef1f6;
+      color: #475467;
+      font-size: .78rem;
+    }
+
+    .summary {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    #detail h3 {
+      margin: 8px 0;
+      font-size: 1.25rem;
+    }
+
+    #detail h4 {
+      margin: 20px 0 4px;
+      font-size: .95rem;
+    }
+
+    #detail p { margin: 0; }
+
+    .source {
+      margin-top: 18px !important;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .empty {
+      padding: 16px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+
+    .notice {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 680px) {
+      .controls, .layout { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.25rem; }
+      main { margin-top: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>保険の学び・見直し</h1>
+    <p>保険や公的保障の用語を学び、自分の保障を考えるための学習用ツール</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>知識を学ぶ</h2>
+      <div class="controls">
+        <input
+          id="search"
+          type="search"
+          placeholder="用語や内容で検索"
+          aria-label="知識を検索"
+        >
+        <select id="category" aria-label="カテゴリで絞り込む">
+          <option value="">すべてのカテゴリ</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>知識一覧 <span id="count"></span></h2>
+        <div id="results"></div>
+      </section>
+
+      <section class="panel" id="detail" aria-live="polite">
+        <p class="empty">左の一覧から、知りたい項目を選んでください。</p>
+      </section>
+    </div>
+
+    <p class="notice">
+      ※学習用の試作版です。掲載内容は個別の保険契約や公的制度の適用を確定するものではありません。
+      公開前に、出典・内容・確認日を点検してください。
+    </p>
+  </main>
+
+  <!-- knowledge.js は、このファイルと同じフォルダに置いてください -->
+  <script src="knowledge.js"></script>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const categorySelect = document.getElementById("category");
+    const resultsElement = document.getElementById("results");
+    const detailElement = document.getElementById("detail");
+    const countElement = document.getElementById("count");
+
+    let selectedId = null;
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function initializeCategories() {
+      const categories = [...new Set(knowledge.map(item => item.category))];
+
+      categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categorySelect.appendChild(option);
+      });
+    }
+
+    function getFilteredKnowledge() {
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categorySelect.value;
+
+      return knowledge.filter(item => {
+        const matchesCategory = !category || item.category === category;
+        const searchableText = [
+          item.title,
+          item.category,
+          item.summary,
+          item.explanation,
+          item.practical
+        ].join(" ").toLowerCase();
+
+        return matchesCategory && searchableText.includes(query);
+      });
+    }
+
+    function renderResults() {
+      const filtered = getFilteredKnowledge();
+      countElement.textContent = `（${filtered.length}件）`;
+
+      if (!filtered.length) {
+        resultsElement.innerHTML =
+          '<p class="empty">該当する知識がありません。検索語を変えてください。</p>';
+        detailElement.innerHTML =
+          '<p class="empty">表示できる項目がありません。</p>';
+        selectedId = null;
+        return;
+      }
+
+      if (!filtered.some(item => item.id === selectedId)) {
+        selectedId = filtered[0].id;
+      }
+
+      resultsElement.innerHTML = filtered.map(item => `
+        <button
+          type="button"
+          class="knowledge-card"
+          data-id="${escapeHtml(item.id)}"
+          aria-pressed="${item.id === selectedId}"
+        >
+          <span class="category">${escapeHtml(item.category)}</span>
+          <strong>${escapeHtml(item.title)}</strong>
+          <span class="summary">${escapeHtml(item.summary)}</span>
+        </button>
+      `).join("");
+
+      resultsElement.querySelectorAll(".knowledge-card").forEach(button => {
+        button.addEventListener("click", () => {
+          selectedId = button.dataset.id;
+          renderResults();
+        });
+      });
+
+      renderDetail(filtered.find(item => item.id === selectedId));
+    }
+
+    function renderDetail(item) {
+      if (!item) {
+        detailElement.innerHTML =
+          '<p class="empty">左の一覧から、知りたい項目を選んでください。</p>';
+        return;
+      }
+
+      const source = item.sourceUrl
+        ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">
+             ${escapeHtml(item.sourceName || "出典を開く")}
+           </a>`
+        : escapeHtml(item.sourceName || "出典未登録");
+
+      detailElement.innerHTML = `
+        <span class="category">${escapeHtml(item.category)}</span>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.summary)}</p>
+
+        <h4>詳しい説明</h4>
+        <p>${escapeHtml(item.explanation)}</p>
+
+        <h4>生活や保険の見直しでどう使う？</h4>
+        <p>${escapeHtml(item.practical)}</p>
+
+        <p class="source">
+          <strong>出典：</strong>${source}<br>
+          <strong>最終確認日：</strong>${escapeHtml(item.checkedAt || "未確認")}
+        </p>
+      `;
+    }
+
+    searchInput.addEventListener("input", renderResults);
+    categorySelect.addEventListener("change", renderResults);
+
+    initializeCategories();
+    renderResults();
+  </script>
+</body>
+</html>
