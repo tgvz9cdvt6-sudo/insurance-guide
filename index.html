@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保険の学び・見直しガイド</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #5b6578;
+      --line: #dfe4ec;
+      --accent: #2457a7;
+      --accent-light: #eaf1ff;
+      --warn-bg: #fff8eb;
+      --warn-line: #f0d7a7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    header {
+      padding: 24px 18px 18px;
+      background: #183b70;
+      color: #ffffff;
+    }
+
+    .header-inner,
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #e3ebf8;
+      font-size: .95rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tab-button {
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid #ffffff44;
+      border-radius: 9px;
+      background: #ffffff1a;
+      color: #ffffff;
+      font: inherit;
+      font-size: .92rem;
+      cursor: pointer;
+    }
+
+    .tab-button:hover {
+      background: #ffffff2e;
+    }
+
+    .tab-button[aria-selected="true"] {
+      background: #ffffff;
+      color: #183b70;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    main {
+      padding: 22px 16px 40px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px #1720330a;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 220px auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input,
+    select,
+    .btn-secondary {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #cbd3df;
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #ffffff;
+      color: var(--text);
+      font: inherit;
+    }
+
+    .btn-secondary {
+      width: auto;
+      padding: 10px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      background: #f8fafc;
+    }
+
+    .btn-secondary:hover {
+      background: #eef2f7;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(230px, 0.85fr) minmax(0, 1.4fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    #results {
+      display: grid;
+      gap: 10px;
+    }
+
+    .knowledge-card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .knowledge-card:hover,
+    .knowledge-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .knowledge-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .category {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef1f6;
+      color: #475467;
+      font-size: .78rem;
+    }
+
+    .summary {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    #detail h3 {
+      margin: 8px 0;
+      font-size: 1.25rem;
+    }
+
+    #detail h4 {
+      margin: 18px 0 4px;
+      font-size: .95rem;
+      color: #183b70;
+    }
+
+    #detail p {
+      margin: 0;
+    }
+
+    .source {
+      margin-top: 18px !important;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .empty {
+      padding: 16px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #4a3b1f;
+      font-size: .88rem;
+    }
+
+    .notice-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .notice-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .controls,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-secondary {
+        width: 100%;
+      }
+
+      header h1 {
+        font-size: 1.25rem;
+      }
+
+      main {
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>保険の学び・見直しガイド</h1>
+      <p>保険や公的保障の仕組みを学び、自分の保障を整理して納得して判断するためのツール</p>
+
+      <nav class="tabs" role="tablist" aria-label="機能メニュー">
+        <button
+          type="button"
+          class="tab-button"
+          role="tab"
+          id="tab-btn-learn"
+          aria-controls="panel-learn"
+          aria-selected="true"
+          data-tab="learn"
+        >
+          1. 知識を学ぶ
+        </button>
+        <button
+          type="button"
+          class="tab-button"
+          role="tab"
+          id="tab-btn-current"
+          aria-controls="panel-current"
+          aria-selected="false"
+          data-tab="current"
+        >
+          2. 現在の保険を整理（準備中）
+        </button>
+        <button
+          type="button"
+          class="tab-button"
+          role="tab"
+          id="tab-btn-compare"
+          aria-controls="panel-compare"
+          aria-selected="false"
+          data-tab="compare"
+        >
+          3. 見直し・比較（準備中）
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 画面1：知識を学ぶ -->
+    <section id="panel-learn" role="tabpanel" aria-labelledby="tab-btn-learn">
+      <section class="panel">
+        <h2>保険・公的保障の知識を学ぶ</h2>
+        <div class="controls">
+          <input
+            id="search"
+            type="search"
+            placeholder="用語やキーワードで検索（例：高額療養費、遺族年金）"
+            aria-label="知識を検索"
+          >
+          <select id="category" aria-label="カテゴリで絞り込む">
+            <option value="">すべてのカテゴリ</option>
+          </select>
+          <button type="button" id="reset-filter" class="btn-secondary">条件を戻す</button>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section class="panel">
+          <h2>知識一覧 <span id="count"></span></h2>
+          <div id="results"></div>
+        </section>
+
+        <section class="panel" id="detail" aria-live="polite">
+          <p class="empty">左の一覧から、知りたい項目を選んでください。</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 画面2：現在の保険を整理（第2段階で実装予定） -->
+    <section id="panel-current" class="panel" role="tabpanel" aria-labelledby="tab-btn-current" hidden>
+      <h2>現在の保険を整理する（第2段階で追加予定）</h2>
+      <p>
+        ここでは、ご自身やご家族が現在加入している保険契約（保険会社・商品名・月額保険料・保障内容・保険期間・払込期間・解約返戻金・受取人など）を整理できるようにする予定です。
+      </p>
+      <p class="empty">
+        第1段階の「知識を学ぶ」画面の動作確認が終わり次第、この画面を追加します。
+      </p>
+    </section>
+
+    <!-- 画面3：見直し・比較（第3・第4段階で実装予定） -->
+    <section id="panel-compare" class="panel" role="tabpanel" aria-labelledby="tab-btn-compare" hidden>
+      <h2>保険の見直し・比較（第3〜第4段階で追加予定）</h2>
+      <p>
+        ここでは、家族構成・収入・貯蓄・公的保障と現在の契約をもとに必要な保障や重複を整理し、現在の保険と見直し案を保険料・支払総額・保障内容・期間・解約返戻金などの観点で比較できるようにする予定です。
+      </p>
+      <p class="empty">
+        特定の保険の加入・解約を断定せず、ご自身で納得して判断するための材料を整理します。
+      </p>
+    </section>
+
+    <aside class="notice-box" aria-label="ご利用上の注意">
+      <strong>ご利用にあたっての注意（正確性とプライバシー）</strong>
+      <ul>
+        <li>このアプリは判断材料を整理するための学習・検討用ツールであり、特定の保険の加入や解約を断定・推奨するものではありません。</li>
+        <li>公的保障や保険商品の適用条件は、年齢・所得・家族構成・ご契約内容によって異なります。実際の判断では、厚生労働省・日本年金機構などの公式情報や、ご契約中の保険会社の約款・説明書をご確認ください。</li>
+        <li>このアプリは入力された内容を外部サーバーへ送信しませんが、公開中のWebサイト上では念のため氏名・住所・証券番号などの個人情報を入力しないでください。</li>
+      </ul>
+    </aside>
+  </main>
+
+  <!-- knowledge.js は、この index.html と同じフォルダに置いてください -->
+  <script src="knowledge.js"></script>
+
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-button");
+    const tabPanels = {
+      learn: document.getElementById("panel-learn"),
+      current: document.getElementById("panel-current"),
+      compare: document.getElementById("panel-compare")
+    };
+
+    const searchInput = document.getElementById("search");
+    const categorySelect = document.getElementById("category");
+    const resetButton = document.getElementById("reset-filter");
+    const resultsElement = document.getElementById("results");
+    const detailElement = document.getElementById("detail");
+    const countElement = document.getElementById("count");
+
+    const knowledgeList =
+      typeof knowledge !== "undefined" && Array.isArray(knowledge) ? knowledge : null;
+
+    let selectedId = null;
+
+    function switchTab(targetName) {
+      tabButtons.forEach(button => {
+        const isActive = button.dataset.tab === targetName;
+        button.setAttribute("aria-selected", String(isActive));
+      });
+
+      Object.entries(tabPanels).forEach(([name, panel]) => {
+        panel.hidden = name !== targetName;
+      });
+    }
+
+    tabButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        switchTab(button.dataset.tab);
+      });
+    });
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function isSafeHttpUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(String(url));
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function initializeCategories() {
+      if (!knowledgeList) return;
+
+      const categories = [...new Set(knowledgeList.map(item => item.category).filter(Boolean))];
+      categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categorySelect.appendChild(option);
+      });
+    }
+
+    function getFilteredKnowledge() {
+      if (!knowledgeList) return [];
+
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categorySelect.value;
+
+      return knowledgeList.filter(item => {
+        const matchesCategory = !category || item.category === category;
+        const searchableText = [
+          item.title,
+          item.category,
+          item.summary,
+          item.explanation,
+          item.practical
+        ].join(" ").toLowerCase();
+
+        return matchesCategory && searchableText.includes(query);
+      });
+    }
+
+    function updatePressedState() {
+      resultsElement.querySelectorAll(".knowledge-card").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.id === selectedId));
+      });
+    }
+
+    function renderDetail(item) {
+      if (!item) {
+        detailElement.innerHTML =
+          '<p class="empty">左の一覧から、知りたい項目を選んでください。</p>';
+        return;
+      }
+
+      const safeSourceName = escapeHtml(item.sourceName || "出典情報");
+      const source = isSafeHttpUrl(item.sourceUrl)
+        ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${safeSourceName}</a>`
+        : safeSourceName;
+
+      detailElement.innerHTML = `
+        <span class="category">${escapeHtml(item.category)}</span>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.summary)}</p>
+
+        <h4>詳しい説明</h4>
+        <p>${escapeHtml(item.explanation)}</p>
+
+        <h4>生活や保険の見直しでどう使う？</h4>
+        <p>${escapeHtml(item.practical)}</p>
+
+        <p class="source">
+          <strong>出典：</strong>${source}<br>
+          <strong>最終確認日：</strong>${escapeHtml(item.checkedAt || "未確認")}
+        </p>
+      `;
+    }
+
+    function renderResults() {
+      if (!knowledgeList) {
+        countElement.textContent = "（0件）";
+        resultsElement.innerHTML =
+          '<p class="empty">知識データ（knowledge.js）を読み込めませんでした。index.html と同じフォルダに knowledge.js があるか確認してください。</p>';
+        detailElement.innerHTML =
+          '<p class="empty">知識データを読み込むと、ここに詳しい説明が表示されます。</p>';
+        return;
+      }
+
+      const filtered = getFilteredKnowledge();
+      countElement.textContent = `（${filtered.length}件）`;
+
+      if (!filtered.length) {
+        resultsElement.innerHTML =
+          '<p class="empty">該当する知識がありません。検索語やカテゴリを変えてください。</p>';
+        detailElement.innerHTML =
+          '<p class="empty">表示できる項目がありません。</p>';
+        selectedId = null;
+        return;
+      }
+
+      if (!filtered.some(item => item.id === selectedId)) {
+        selectedId = filtered[0].id;
+      }
+
+      resultsElement.innerHTML = filtered.map(item => `
+        <button
+          type="button"
+          class="knowledge-card"
+          data-id="${escapeHtml(item.id)}"
+          aria-pressed="${item.id === selectedId}"
+        >
+          <span class="category">${escapeHtml(item.category)}</span>
+          <strong>${escapeHtml(item.title)}</strong>
+          <span class="summary">${escapeHtml(item.summary)}</span>
+        </button>
+      `).join("");
+
+      resultsElement.querySelectorAll(".knowledge-card").forEach(button => {
+        button.addEventListener("click", () => {
+          selectedId = button.dataset.id;
+          updatePressedState();
+          renderDetail(filtered.find(item => item.id === selectedId));
+        });
+      });
+
+      renderDetail(filtered.find(item => item.id === selectedId));
+    }
+
+    searchInput.addEventListener("input", renderResults);
+    categorySelect.addEventListener("change", renderResults);
+    resetButton.addEventListener("click", () => {
+      searchInput.value = "";
+      categorySelect.value = "";
+      renderResults();
+    });
+
+    initializeCategories();
+    renderResults();
+  </script>
+</body>
+</html>
